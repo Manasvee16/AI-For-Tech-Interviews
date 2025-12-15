@@ -322,5 +322,125 @@ def scaled_dot_product_attention(Q, K, V, mask=None):
 5. **Poor Communication**: Explain your thought process
 6. **Memorized Answers**: Understand the underlying concepts
 
+## Transformers and LLMs - Advanced Questions
+
+### Determinism and Behavior
+
+#### Q1: Should transformers always give the same output for the same input?
+**Expected Answer**: 
+- **No** - Transformers are probabilistic models that output token probability distributions
+- **Sources of randomness**: Temperature scaling, nucleus sampling, dropout, random seeds
+- **Deterministic possible**: Use temperature=0 (greedy), fixed seeds, disable sampling
+- **Trade-offs**: Reproducibility vs creativity, consistency vs diversity
+
+**Follow-up**: How would you make a transformer completely deterministic?
+
+#### Q2: Why are LLMs and transformers non-deterministic?
+**Expected Answer**:
+- **Sampling process**: Models generate probability distributions, not fixed outputs
+- **Temperature scaling**: Controls randomness in token selection  
+- **Nucleus/Top-k sampling**: Introduces randomness in token filtering
+- **Dropout**: Random neuron deactivation during inference
+- **Hardware variations**: Floating-point precision differences
+
+**Follow-up**: What are the benefits and drawbacks of non-deterministic behavior?
+
+#### Q3: What is the temperature setting in LLMs and how does it work?
+**Expected Answer**:
+- **Definition**: Hyperparameter controlling randomness in token generation
+- **Formula**: `softmax(logits / temperature)`
+- **Low temp (0.1)**: More focused, deterministic, high-confidence choices
+- **High temp (1.0+)**: More random, creative, diverse outputs
+- **Temperature 0**: Greedy decoding (always highest probability)
+
+**Follow-up**: How do you choose the right temperature for different tasks?
+
+#### Q4: When and why would you set a high temperature?
+**Expected Answer**:
+- **Creative tasks**: Poetry, storytelling, brainstorming
+- **Diversity**: Generate multiple different solutions
+- **Exploration**: Avoid getting stuck in repetitive patterns
+- **Breaking biases**: Overcome model's preferred responses
+- **Data augmentation**: Create diverse training examples
+
+**Follow-up**: What are the risks of using very high temperature?
+
+### Code Generation and Grammar Constraining
+
+#### Q5: How would you convert a general transformer into a Python coding agent?
+**Expected Answer**:
+- **Grammar constraining**: Limit tokens to valid Python syntax only
+- **Context recognition**: Detect programming requests from prompts
+- **Prompt engineering**: Add coding context and instructions
+- **Multi-stage generation**: Structure → Implementation → Refinement
+- **Syntax validation**: Check generated code for correctness
+
+**Follow-up**: Explain the grammar constraining approach in detail.
+
+#### Q6: A raw model doesn't know programming - how do you make it generate valid Python?
+**Expected Answer**:
+- **Token-level constraints**: Use parser to determine valid next tokens
+- **Grammar rules**: Implement Python syntax rules
+- **Tree-sitter integration**: Use syntax trees to guide generation
+- **Constrained decoding**: Filter model outputs to valid tokens only
+- **Parser state tracking**: Maintain syntax context throughout generation
+
+**Follow-up**: How would you implement this efficiently at scale?
+
+#### Q7: How does the model recognize it should output Python code from "create a mobile app"?
+**Expected Answer**:
+- **Context detection**: Identify programming-related keywords
+- **Prompt enhancement**: Add programming context to generic requests
+- **Intent classification**: Determine if code generation is needed
+- **Language specification**: Default to specific language or ask for clarification
+- **Template-based prompting**: Use structured prompts for code generation
+
+**Follow-up**: What if the user wants a different programming language?
+
+### Advanced Implementation Questions
+
+#### Q8: Implement grammar constraining for Python code generation.
+```python
+class GrammarConstrainedDecoder:
+    def __init__(self, model, grammar_rules):
+        self.model = model
+        self.grammar = grammar_rules
+        
+    def constrained_generate(self, prompt):
+        # Expected implementation:
+        # 1. Parse current code state
+        # 2. Get valid next tokens from grammar
+        # 3. Mask invalid tokens in model output
+        # 4. Sample from valid tokens only
+        # 5. Update parser state
+        pass
+        
+    def get_valid_tokens(self, parser_state):
+        # Return valid tokens based on current syntax state
+        pass
+```
+
+#### Q9: How would you handle temperature dynamically during generation?
+```python
+def adaptive_temperature(context, task_type, generation_step):
+    """
+    Expected approach:
+    - Start with higher temp for creativity
+    - Lower temp for syntax-critical parts
+    - Adjust based on confidence scores
+    - Consider task-specific requirements
+    """
+    pass
+```
+
+#### Q10: Design a multi-stage code generation system.
+**Expected Components**:
+- Stage 1: Generate code structure (higher temperature)
+- Stage 2: Fill implementation details (lower temperature)  
+- Stage 3: Add documentation and error handling (very low temperature)
+- Validation: Syntax checking and testing between stages
+
+**Follow-up**: How do you handle errors between stages?
+
 ---
 [← Back to Interviews](./README.md)

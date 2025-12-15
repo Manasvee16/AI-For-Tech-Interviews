@@ -6,6 +6,7 @@ Welcome to the Transformers section! This chapter covers attention mechanisms, t
 
 - **[Attention Mechanisms](./AttentionMechanisms.md)** - Self-attention, multi-head attention
 - **[Transformer Architecture](./TransformerArchitecture.md)** - Encoder-decoder, positional encoding
+- **[Determinism and LLM Behavior](./DeterminismAndLLMBehavior.md)** - Temperature, non-determinism, grammar constraining
 - **[BERT and Variants](./BERTVariants.md)** - BERT, RoBERTa, ALBERT, DeBERTa
 - **[GPT Models](./GPTModels.md)** - GPT-1, GPT-2, GPT-3, GPT-4, and beyond
 - **[Vision Transformers](./VisionTransformers.md)** - ViT, DETR, and vision applications
